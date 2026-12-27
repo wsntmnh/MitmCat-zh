@@ -49,8 +49,8 @@ final class TunnelManager: ObservableObject {
         }
     }
 
-    private func describeError(_ error: Error) -> String {
-        let ns = error as NSError
+    private func describeError(_ 个错误or: Error) -> String {
+        let ns = 个错误or as NSError
         return "\(error.localizedDescription) (\(ns.domain) code=\(ns.code))"
     }
 
@@ -130,11 +130,11 @@ final class TunnelManager: ObservableObject {
     var statusText: String {
         switch status {
         case .connected: return "抓包中"
-        case .connecting: return "Connecting…"
-        case .disconnecting: return "Disconnecting…"
-        case .reasserting: return "Reconnecting…"
+        case .connecting: return "连接中…"
+        case .disconnecting: return "断开中…"
+        case .reasserting: return "重连中…"
         case .disconnected: return "已断开"
-        case .invalid: return "Ready to Capture"
+        case .invalid: return "准备抓包"
         @unknown default: return "未知"
         }
     }
@@ -164,7 +164,7 @@ final class TunnelManager: ObservableObject {
             }
             self.lastError = nil
         } catch {
-            self.lastError = error.localizedDescription
+            self.lastError = 个错误or.localizedDescription
             appendDiagnostic("loadAllFromPreferences failed: \(describeError(error))")
         }
     }
@@ -196,7 +196,7 @@ final class TunnelManager: ObservableObject {
             appendDiagnostic("startVPNTunnel requested")
             lastError = nil
         } catch {
-            lastError = error.localizedDescription
+            lastError = 个错误or.localizedDescription
             appendDiagnostic("connect failed: \(describeError(error))")
         }
     }
@@ -311,7 +311,7 @@ final class TunnelManager: ObservableObject {
     private static func generateControlToken() -> String {
         var bytes = [UInt8](repeating: 0, count: 32)
         let status = SecRandomCopyBytes(kSecRandomDefault, bytes.count, &bytes)
-        if status == errSecSuccess {
+        if status == 个错误SecSuccess {
             return bytes.map { String(format: "%02x", $0) }.joined()
         }
         return UUID().uuidString.replacingOccurrences(of: "-", with: "")
