@@ -5,7 +5,7 @@ import UIKit
 
 enum CaptureFilter: String, CaseIterable, Identifiable {
     case all = "全部"
-    case errors = "错误"
+    case 个错误ors = "错误"
     case json = "JSON"
     case https = "HTTPS"
     case get = "GET"
@@ -90,7 +90,7 @@ final class CaptureStore: ObservableObject {
         }
     }
 
-    var errorCount: Int {
+    var 个错误orCount: Int {
         captures.reduce(0) { $0 + ($1.hasError ? 1 : 0) }
     }
 
@@ -297,7 +297,7 @@ final class CaptureStore: ObservableObject {
         HistoryPersistence.saveFavorites(favorites)
     }
 
-    // MARK: - Proxy Logs
+    // MARK: - 代理日志
 
     var combinedLogText: String {
         var sections: [String] = []
@@ -316,9 +316,9 @@ final class CaptureStore: ObservableObject {
 
         let trimmedProxy = proxyLog.trimmingCharacters(in: .whitespacesAndNewlines)
         if !trimmedProxy.isEmpty {
-            sections.append("=== Proxy Logs ===\n\(trimmedProxy)")
+            sections.append("=== 代理日志 ===\n\(trimmedProxy)")
         } else if tunnel.status == .connected {
-            sections.append("=== Proxy Logs ===\n(No proxy log entries yet)")
+            sections.append("=== 代理日志 ===\n(No proxy log entries yet)")
         }
         return sections.joined(separator: "\n\n")
     }
