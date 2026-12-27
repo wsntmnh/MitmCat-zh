@@ -10,7 +10,7 @@ final class HistoryViewController: UIViewController {
 
     private let store: CaptureStore
     private let tableView = UITableView(frame: .zero, style: .insetGrouped)
-    private let segmentedControl = UISegmentedControl(items: ["Sessions (0)", "Favorites (0)"])
+    private let segmentedControl = UISegmentedControl(items: ["Sessions (0)", "收藏 (0)"])
     private var moreBarItem: UIBarButtonItem?
     private lazy var toast = ToastPresenter(hostView: view)
     private var cancellables: Set<AnyCancellable> = []
@@ -73,8 +73,8 @@ final class HistoryViewController: UIViewController {
     }
 
     private func refreshUI() {
-        segmentedControl.setTitle("Sessions (\(store.sessions.count))", forSegmentAt: 0)
-        segmentedControl.setTitle("Favorites (\(store.favorites.count))", forSegmentAt: 1)
+        segmentedControl.setTitle("会话 (\(store.sessions.count))", forSegmentAt: 0)
+        segmentedControl.setTitle("收藏 (\(store.favorites.count))", forSegmentAt: 1)
         moreBarItem?.menu = makeMoreMenu()
         tableView.reloadData()
     }
@@ -85,7 +85,7 @@ final class HistoryViewController: UIViewController {
     }
 
     private func makeMoreMenu() -> UIMenu {
-        let logsAction = UIAction(title: "Proxy Logs") { [weak self] _ in
+        let logsAction = UIAction(title: "代理日志") { [weak self] _ in
             guard let self else { return }
             let logsVC = ProxyLogViewController(store: self.store)
             let nav = UINavigationController(rootViewController: logsVC)
@@ -116,7 +116,7 @@ final class HistoryViewController: UIViewController {
     }
 
     private func confirmClearSessions() {
-        let alert = UIAlertController(title: "Clear all capture sessions?", message: nil, preferredStyle: .actionSheet)
+        let alert = UIAlertController(title: "清空全部抓包会话？", message: nil, preferredStyle: .actionSheet)
         alert.addAction(UIAlertAction(title: "Clear \(store.sessions.count) Sessions", style: .destructive) { [weak self] _ in
             Task { @MainActor in
                 await self?.store.clearAllSessions()
@@ -128,7 +128,7 @@ final class HistoryViewController: UIViewController {
     }
 
     private func confirmClearFavorites() {
-        let alert = UIAlertController(title: "Clear all favorite requests?", message: nil, preferredStyle: .actionSheet)
+        let alert = UIAlertController(title: "清空全部收藏请求？", message: nil, preferredStyle: .actionSheet)
         alert.addAction(UIAlertAction(title: "Clear \(store.favorites.count) Favorites", style: .destructive) { [weak self] _ in
             self?.store.clearAllFavorites()
         })
@@ -157,9 +157,9 @@ extension HistoryViewController: UITableViewDataSource, UITableViewDelegate {
         guard section == 1 else { return nil }
         switch selectedSegment {
         case .sessions:
-            return store.sessions.isEmpty ? nil : "Swipe left on a session to delete it."
+            return store.sessions.isEmpty ? nil : "左滑会话可删除。"
         case .favorites:
-            return store.favorites.isEmpty ? nil : "Swipe left on a request to remove it from Favorites."
+            return store.favorites.isEmpty ? nil : "左滑请求可取消收藏。"
         }
     }
 
@@ -171,9 +171,9 @@ extension HistoryViewController: UITableViewDataSource, UITableViewDelegate {
         section == 0 ? 4 : UITableView.automaticDimension
     }
 
-    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        if indexPath.section == 0 {
-            let cell = tableView.dequeueReusableCell(withIdentifier: SegmentedControlCell.reuseIdentifier, for: indexPath) as! SegmentedControlCell
+    func tableView(_ tableView: UITableView, cellForRowAt index路径: Index路径) -> UITableViewCell {
+        if index路径.section == 0 {
+            let cell = tableView.dequeueReusableCell(withIdentifier: SegmentedControlCell.reuseIdentifier, for: index路径) as! SegmentedControlCell
             cell.embed(segmentedControl)
             return cell
         }
@@ -181,22 +181,22 @@ extension HistoryViewController: UITableViewDataSource, UITableViewDelegate {
         switch selectedSegment {
         case .sessions:
             if store.sessions.isEmpty {
-                let cell = tableView.dequeueReusableCell(withIdentifier: EmptyStateCell.reuseIdentifier, for: indexPath) as! EmptyStateCell
+                let cell = tableView.dequeueReusableCell(withIdentifier: EmptyStateCell.reuseIdentifier, for: index路径) as! EmptyStateCell
                 cell.configure(
                     title: "暂无会话",
-                    message: "Each capture session is automatically saved with its exact date and time.",
+                    message: "每次抓包会话自动按日期时间保存。",
                     showReset: false
                 )
                 return cell
             }
-            let cell = tableView.dequeueReusableCell(withIdentifier: SessionTableViewCell.reuseIdentifier, for: indexPath) as! SessionTableViewCell
-            let session = store.sessions[indexPath.row]
+            let cell = tableView.dequeueReusableCell(withIdentifier: SessionTableViewCell.reuseIdentifier, for: index路径) as! SessionTableViewCell
+            let session = store.sessions[index路径.row]
             cell.configure(session: session, isActive: session.id == store.activeSessionID)
             return cell
 
         case .favorites:
             if store.favorites.isEmpty {
-                let cell = tableView.dequeueReusableCell(withIdentifier: EmptyStateCell.reuseIdentifier, for: indexPath) as! EmptyStateCell
+                let cell = tableView.dequeueReusableCell(withIdentifier: EmptyStateCell.reuseIdentifier, for: index路径) as! EmptyStateCell
                 cell.configure(
                     title: "暂无收藏",
                     message: "Star any request from the list or detail screen to save it here.",
@@ -204,63 +204,63 @@ extension HistoryViewController: UITableViewDataSource, UITableViewDelegate {
                 )
                 return cell
             }
-            let cell = tableView.dequeueReusableCell(withIdentifier: CaptureTableViewCell.reuseIdentifier, for: indexPath) as! CaptureTableViewCell
-            let item = store.favorites[indexPath.row]
+            let cell = tableView.dequeueReusableCell(withIdentifier: CaptureTableViewCell.reuseIdentifier, for: index路径) as! CaptureTableViewCell
+            let item = store.favorites[index路径.row]
             cell.configure(with: item.capture, isFavorite: true, showDate: true)
             return cell
         }
     }
 
-    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        tableView.deselectRow(at: indexPath, animated: true)
-        guard indexPath.section == 1 else { return }
+    func tableView(_ tableView: UITableView, didSelectRowAt index路径: Index路径) {
+        tableView.deselectRow(at: index路径, animated: true)
+        guard index路径.section == 1 else { return }
         switch selectedSegment {
         case .sessions:
-            guard store.sessions.indices.contains(indexPath.row) else { return }
-            let session = store.sessions[indexPath.row]
+            guard store.sessions.indices.contains(index路径.row) else { return }
+            let session = store.sessions[index路径.row]
             let detail = SessionDetailViewController(sessionID: session.id, store: store)
             navigationController?.pushViewController(detail, animated: true)
 
         case .favorites:
-            guard store.favorites.indices.contains(indexPath.row) else { return }
-            let item = store.favorites[indexPath.row]
+            guard store.favorites.indices.contains(index路径.row) else { return }
+            let item = store.favorites[index路径.row]
             let detail = CaptureDetailViewController(capture: item.capture, store: store)
             navigationController?.pushViewController(detail, animated: true)
         }
     }
 
-    func tableView(_ tableView: UITableView, canEditRowAt indexPath: IndexPath) -> Bool {
-        guard indexPath.section == 1 else { return false }
+    func tableView(_ tableView: UITableView, canEditRowAt index路径: Index路径) -> Bool {
+        guard index路径.section == 1 else { return false }
         switch selectedSegment {
         case .sessions: return !store.sessions.isEmpty
         case .favorites: return !store.favorites.isEmpty
         }
     }
 
-    func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath) {
-        guard editingStyle == .delete, indexPath.section == 1 else { return }
+    func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt index路径: Index路径) {
+        guard editingStyle == .delete, index路径.section == 1 else { return }
         switch selectedSegment {
         case .sessions:
-            store.deleteSessions(at: IndexSet(integer: indexPath.row))
+            store.deleteSessions(at: IndexSet(integer: index路径.row))
         case .favorites:
-            store.removeFavorites(at: IndexSet(integer: indexPath.row))
+            store.removeFavorites(at: IndexSet(integer: index路径.row))
         }
     }
 
     func tableView(
         _ tableView: UITableView,
-        contextMenuConfigurationForRowAt indexPath: IndexPath,
+        contextMenuConfigurationForRowAt index路径: Index路径,
         point: CGPoint
     ) -> UIContextMenuConfiguration? {
-        guard indexPath.section == 1,
+        guard index路径.section == 1,
               selectedSegment == .favorites,
-              store.favorites.indices.contains(indexPath.row)
+              store.favorites.indices.contains(index路径.row)
         else { return nil }
 
-        let item = store.favorites[indexPath.row]
+        let item = store.favorites[index路径.row]
         return UIContextMenuConfiguration(identifier: nil, previewProvider: nil) { [weak self] _ in
             guard let self else { return nil }
-            let remove = UIAction(title: "Remove from Favorites", attributes: .destructive) { _ in
+            let remove = UIAction(title: "取消收藏", attributes: .destructive) { _ in
                 self.store.removeFavorite(item)
             }
             let copyURL = UIAction(title: "复制链接") { _ in
@@ -363,7 +363,7 @@ final class SessionDetailViewController: UIViewController {
 
     @objc private func confirmDeleteSession(_ sender: UIBarButtonItem) {
         guard let session else { return }
-        let alert = UIAlertController(title: "Delete this capture session?", message: nil, preferredStyle: .actionSheet)
+        let alert = UIAlertController(title: "删除这个抓包会话？", message: nil, preferredStyle: .actionSheet)
         alert.addAction(UIAlertAction(title: "删除会话", style: .destructive) { [weak self] _ in
             Task { @MainActor in
                 await self?.store.deleteSession(session)
@@ -433,9 +433,9 @@ extension SessionDetailViewController: UITableViewDataSource, UITableViewDelegat
         return container
     }
 
-    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        if indexPath.section == 0 {
-            let cell = tableView.dequeueReusableCell(withIdentifier: FilterChipsCell.reuseIdentifier, for: indexPath) as! FilterChipsCell
+    func tableView(_ tableView: UITableView, cellForRowAt index路径: Index路径) -> UITableViewCell {
+        if index路径.section == 0 {
+            let cell = tableView.dequeueReusableCell(withIdentifier: FilterChipsCell.reuseIdentifier, for: index路径) as! FilterChipsCell
             let all = session?.captures ?? []
             var counts: [CaptureFilter: Int] = [:]
             for filter in CaptureFilter.allCases {
@@ -450,11 +450,11 @@ extension SessionDetailViewController: UITableViewDataSource, UITableViewDelegat
         }
 
         if filteredCaptures.isEmpty {
-            let cell = tableView.dequeueReusableCell(withIdentifier: EmptyStateCell.reuseIdentifier, for: indexPath) as! EmptyStateCell
+            let cell = tableView.dequeueReusableCell(withIdentifier: EmptyStateCell.reuseIdentifier, for: index路径) as! EmptyStateCell
             let isEmptySession = session?.captures.isEmpty ?? true
             cell.configure(
                 title: isEmptySession ? "暂无请求" : "无匹配请求",
-                message: isEmptySession ? "No requests recorded in this session." : "Try a different search query or filter.",
+                message: isEmptySession ? "本次会话没有请求。" : "Try a different search query or filter.",
                 showReset: !isEmptySession
             )
             cell.onResetFilters = { [weak self] in
@@ -466,25 +466,25 @@ extension SessionDetailViewController: UITableViewDataSource, UITableViewDelegat
             return cell
         }
 
-        let cell = tableView.dequeueReusableCell(withIdentifier: CaptureTableViewCell.reuseIdentifier, for: indexPath) as! CaptureTableViewCell
-        let capture = filteredCaptures[indexPath.row]
+        let cell = tableView.dequeueReusableCell(withIdentifier: CaptureTableViewCell.reuseIdentifier, for: index路径) as! CaptureTableViewCell
+        let capture = filteredCaptures[index路径.row]
         cell.configure(with: capture, isFavorite: store.isFavorite(capture))
         return cell
     }
 
-    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        tableView.deselectRow(at: indexPath, animated: true)
-        guard indexPath.section == 1, filteredCaptures.indices.contains(indexPath.row) else { return }
-        let detail = CaptureDetailViewController(capture: filteredCaptures[indexPath.row], store: store)
+    func tableView(_ tableView: UITableView, didSelectRowAt index路径: Index路径) {
+        tableView.deselectRow(at: index路径, animated: true)
+        guard index路径.section == 1, filteredCaptures.indices.contains(index路径.row) else { return }
+        let detail = CaptureDetailViewController(capture: filteredCaptures[index路径.row], store: store)
         navigationController?.pushViewController(detail, animated: true)
     }
 
     func tableView(
         _ tableView: UITableView,
-        trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath
+        trailingSwipeActionsConfigurationForRowAt index路径: Index路径
     ) -> UISwipeActionsConfiguration? {
-        guard indexPath.section == 1, filteredCaptures.indices.contains(indexPath.row) else { return nil }
-        let capture = filteredCaptures[indexPath.row]
+        guard index路径.section == 1, filteredCaptures.indices.contains(index路径.row) else { return nil }
+        let capture = filteredCaptures[index路径.row]
         let isFav = store.isFavorite(capture)
         let action = UIContextualAction(style: .normal, title: isFav ? "Unfavorite" : "收藏") { [weak self] _, _, completion in
             guard let self else {
@@ -502,15 +502,15 @@ extension SessionDetailViewController: UITableViewDataSource, UITableViewDelegat
 
     func tableView(
         _ tableView: UITableView,
-        contextMenuConfigurationForRowAt indexPath: IndexPath,
+        contextMenuConfigurationForRowAt index路径: Index路径,
         point: CGPoint
     ) -> UIContextMenuConfiguration? {
-        guard indexPath.section == 1, filteredCaptures.indices.contains(indexPath.row) else { return nil }
-        let capture = filteredCaptures[indexPath.row]
+        guard index路径.section == 1, filteredCaptures.indices.contains(index路径.row) else { return nil }
+        let capture = filteredCaptures[index路径.row]
         return UIContextMenuConfiguration(identifier: nil, previewProvider: nil) { [weak self] _ in
             guard let self else { return nil }
             let isFav = self.store.isFavorite(capture)
-            let favAction = UIAction(title: isFav ? "Remove from Favorites" : "加入收藏") { _ in
+            let favAction = UIAction(title: isFav ? "取消收藏" : "加入收藏") { _ in
                 let added = self.store.toggleFavorite(capture)
                 self.toast.show(added ? "已加入收藏" : "Removed from Favorites")
             }
@@ -623,7 +623,7 @@ private final class SessionTableViewCell: UITableViewCell {
             string: " · ",
             attributes: [.font: UIFont.systemFont(ofSize: 11), .foregroundColor: UIColor.quaternaryLabel]
         )
-        let reqWord = session.requestCount == 1 ? "request" : "requests"
+        let reqWord = session.requestCount == 1 ? "个请求" : "个请求"
         let meta = NSMutableAttributedString(
             string: "\(session.requestCount) \(reqWord)",
             attributes: [.font: monoFont, .foregroundColor: UIColor.secondaryLabel]
@@ -636,7 +636,7 @@ private final class SessionTableViewCell: UITableViewCell {
         if session.errorCount > 0 {
             meta.append(dot)
             meta.append(NSAttributedString(
-                string: "\(session.errorCount) err",
+                string: "\(session.errorCount) 个错误",
                 attributes: [.font: monoFont, .foregroundColor: UIColor.systemRed]
             ))
         }
