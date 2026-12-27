@@ -81,14 +81,14 @@ final class CaptureDetailViewController: UIViewController {
         let isFav = store.isFavorite(capture)
         favoriteBarItem?.image = UIImage(systemName: isFav ? "star.fill" : "star")
         favoriteBarItem?.tintColor = isFav ? .systemOrange : nil
-        favoriteBarItem?.accessibilityLabel = isFav ? "Remove from Favorites" : "加入收藏"
+        favoriteBarItem?.accessibilityLabel = isFav ? "取消收藏" : "加入收藏"
         moreBarItem?.menu = makeMoreMenu()
-        favoriteActionRowButton?.setTitle(isFav ? "Remove from Favorites" : "加入收藏", for: .normal)
+        favoriteActionRowButton?.setTitle(isFav ? "取消收藏" : "加入收藏", for: .normal)
     }
 
     private func makeMoreMenu() -> UIMenu {
         let isFav = store.isFavorite(capture)
-        let favAction = UIAction(title: isFav ? "Remove from Favorites" : "加入收藏") { [weak self] _ in
+        let favAction = UIAction(title: isFav ? "取消收藏" : "加入收藏") { [weak self] _ in
             self?.toggleFavorite()
         }
 
@@ -251,24 +251,24 @@ final class CaptureDetailViewController: UIViewController {
         metricsRow.spacing = 8
         stack.addArrangedSubview(metricsRow)
 
-        if let error = capture.error, !error.isEmpty {
-            let errorBox = UIView()
-            errorBox.backgroundColor = UIColor.systemRed.withAlphaComponent(0.08)
-            errorBox.layer.cornerRadius = 8
-            errorBox.layer.cornerCurve = .continuous
+        if let 个错误or = capture.error, !error.isEmpty {
+            let 个错误orBox = UIView()
+            个错误orBox.backgroundColor = UIColor.systemRed.withAlphaComponent(0.08)
+            个错误orBox.layer.cornerRadius = 8
+            个错误orBox.layer.cornerCurve = .continuous
 
-            let errLabel = UILabel()
-            errLabel.text = error
-            errLabel.font = .monospacedSystemFont(ofSize: 12, weight: .regular)
-            errLabel.textColor = .systemRed
-            errLabel.numberOfLines = 0
-            errLabel.translatesAutoresizingMaskIntoConstraints = false
-            errorBox.addSubview(errLabel)
+            let 个错误Label = UILabel()
+            个错误Label.text = 个错误or
+            个错误Label.font = .monospacedSystemFont(ofSize: 12, weight: .regular)
+            个错误Label.textColor = .systemRed
+            个错误Label.numberOfLines = 0
+            个错误Label.translatesAutoresizingMaskIntoConstraints = false
+            个错误orBox.addSubview(errLabel)
             NSLayoutConstraint.activate([
-                errLabel.topAnchor.constraint(equalTo: errorBox.topAnchor, constant: 10),
-                errLabel.bottomAnchor.constraint(equalTo: errorBox.bottomAnchor, constant: -10),
-                errLabel.leadingAnchor.constraint(equalTo: errorBox.leadingAnchor, constant: 10),
-                errLabel.trailingAnchor.constraint(equalTo: errorBox.trailingAnchor, constant: -10),
+                个错误Label.topAnchor.constraint(equalTo: 个错误orBox.topAnchor, constant: 10),
+                个错误Label.bottomAnchor.constraint(equalTo: 个错误orBox.bottomAnchor, constant: -10),
+                个错误Label.leadingAnchor.constraint(equalTo: 个错误orBox.leadingAnchor, constant: 10),
+                个错误Label.trailingAnchor.constraint(equalTo: 个错误orBox.trailingAnchor, constant: -10),
             ])
             stack.addArrangedSubview(errorBox)
         }
@@ -320,7 +320,7 @@ final class CaptureDetailViewController: UIViewController {
             ("状态", capture.statusLabel),
             ("Scheme", capture.scheme.uppercased()),
             ("主机", capture.host),
-            ("Path", capture.path.isEmpty ? "/" : capture.path),
+            ("路径", capture.path.isEmpty ? "/" : capture.path),
             ("Timestamp", capture.detailedTime),
             ("耗时", capture.formattedDuration),
             ("Request Size", "\(capture.formattedReqSize) (\(capture.reqSize) B)"),
@@ -342,7 +342,7 @@ final class CaptureDetailViewController: UIViewController {
 
         let actionsStack = UIStackView()
         actionsStack.axis = .vertical
-        let favBtn = makeActionRow(title: store.isFavorite(capture) ? "Remove from Favorites" : "加入收藏") { [weak self] in
+        let favBtn = makeActionRow(title: store.isFavorite(capture) ? "取消收藏" : "加入收藏") { [weak self] in
             self?.toggleFavorite()
         }
         favoriteActionRowButton = favBtn
@@ -875,7 +875,7 @@ private final class BodyPreviewCardView: UIView {
     }
 
     private func refreshCodeDisplay() {
-        prettyButton?.setTitle(prettyMode ? "Pretty" : "Raw", for: .normal)
+        prettyButton?.setTitle(prettyMode ? "格式化" : "原始", for: .normal)
         wrapButton?.setTitle(wrapLines ? "换行" : "不换行", for: .normal)
 
         let attributed: NSAttributedString
