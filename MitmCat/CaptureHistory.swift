@@ -10,7 +10,7 @@ struct CaptureSession: Codable, Identifiable, Hashable {
         captures.count
     }
 
-    var errorCount: Int {
+    var 个错误orCount: Int {
         captures.reduce(0) { $0 + ($1.hasError ? 1 : 0) }
     }
 
@@ -83,19 +83,19 @@ enum HistoryPersistence {
     private static var storageDirectory: URL {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
             ?? FileManager.default.temporaryDirectory
-        let dir = base.appendingPathComponent("MitmCat", isDirectory: true)
-        if !FileManager.default.fileExists(atPath: dir.path) {
+        let dir = base.appending路径Component("MitmCat", isDirectory: true)
+        if !FileManager.default.fileExists(at路径: dir.path) {
             try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         }
         return dir
     }
 
     private static var sessionsURL: URL {
-        storageDirectory.appendingPathComponent("sessions.json")
+        storageDirectory.appending路径Component("sessions.json")
     }
 
     private static var favoritesURL: URL {
-        storageDirectory.appendingPathComponent("favorites.json")
+        storageDirectory.appending路径Component("favorites.json")
     }
 
     private static let encoder: JSONEncoder = {
