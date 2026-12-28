@@ -49,8 +49,8 @@ final class TunnelManager: ObservableObject {
         }
     }
 
-    private func describeError(_ 个错误or: Error) -> String {
-        let ns = 个错误or as NSError
+    private func describeError(_ error: Error) -> String {
+        let ns = error as NSError
         return "\(error.localizedDescription) (\(ns.domain) code=\(ns.code))"
     }
 
@@ -164,7 +164,7 @@ final class TunnelManager: ObservableObject {
             }
             self.lastError = nil
         } catch {
-            self.lastError = 个错误or.localizedDescription
+            self.lastError = error.localizedDescription
             appendDiagnostic("loadAllFromPreferences failed: \(describeError(error))")
         }
     }
@@ -196,7 +196,7 @@ final class TunnelManager: ObservableObject {
             appendDiagnostic("startVPNTunnel requested")
             lastError = nil
         } catch {
-            lastError = 个错误or.localizedDescription
+            lastError = error.localizedDescription
             appendDiagnostic("connect failed: \(describeError(error))")
         }
     }
@@ -311,7 +311,7 @@ final class TunnelManager: ObservableObject {
     private static func generateControlToken() -> String {
         var bytes = [UInt8](repeating: 0, count: 32)
         let status = SecRandomCopyBytes(kSecRandomDefault, bytes.count, &bytes)
-        if status == 个错误SecSuccess {
+        if status == errSecSuccess {
             return bytes.map { String(format: "%02x", $0) }.joined()
         }
         return UUID().uuidString.replacingOccurrences(of: "-", with: "")
