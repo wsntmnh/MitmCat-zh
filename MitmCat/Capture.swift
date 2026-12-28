@@ -15,7 +15,7 @@ struct Capture: Codable, Identifiable, Hashable {
     let respHeaders: [String: [String]]
     let reqPreview: String
     let respPreview: String
-    let 个错误or: String?
+    let error: String?
 
     var displayTitle: String {
         "\(method) \(host)\(path)"
@@ -156,7 +156,7 @@ struct Capture: Codable, Identifiable, Hashable {
         lines.append("Duration: \(formattedDuration)")
         lines.append("Request size: \(reqSize) bytes")
         lines.append("Response size: \(respSize) bytes")
-        if let 个错误or, !error.isEmpty {
+        if let error, !error.isEmpty {
             lines.append("Error: \(error)")
         }
         lines.append("")
@@ -313,7 +313,7 @@ extension Capture {
             ],
             reqPreview: #"{"query":"query { viewer { login repositories(first: 5) { nodes { name stargazerCount } } } }"}"#,
             respPreview: #"{"data":{"viewer":{"login":"vincent","repositories":{"nodes":[{"name":"MitmCat","stargazerCount":128,"private":false},{"name":"ProxyKit","stargazerCount":42,"private":true}]}}}}"#,
-            个错误or: nil
+            error: nil
         ),
         Capture(
             id: 104,
@@ -330,7 +330,7 @@ extension Capture {
             respHeaders: ["Content-Type": ["text/css; charset=utf-8"], "ETag": ["\"abc123\""]],
             reqPreview: "",
             respPreview: "",
-            个错误or: nil
+            error: nil
         ),
         Capture(
             id: 103,
@@ -347,7 +347,7 @@ extension Capture {
             respHeaders: ["Content-Type": ["application/json"]],
             reqPreview: "",
             respPreview: #"{"error":"unauthorized","message":"Session token has expired","code":40102}"#,
-            个错误or: nil
+            error: nil
         ),
         Capture(
             id: 102,
@@ -364,7 +364,7 @@ extension Capture {
             respHeaders: ["Content-Type": ["text/html"]],
             reqPreview: "",
             respPreview: "<HTML><HEAD><TITLE>Success</TITLE></HEAD><BODY>Success</BODY></HTML>",
-            个错误or: nil
+            error: nil
         ),
         Capture(
             id: 101,
@@ -381,7 +381,7 @@ extension Capture {
             respHeaders: [:],
             reqPreview: #"{"batchId":"b-921","events":[{"type":"app_open","ts":1766500784}]}"#,
             respPreview: "",
-            个错误or: "dial tcp: lookup telemetry.internal.dev: no such host"
+            error: "dial tcp: lookup telemetry.internal.dev: no such host"
         ),
     ]
 }
