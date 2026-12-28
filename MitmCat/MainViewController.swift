@@ -192,7 +192,7 @@ extension MainViewController: UITableViewDataSource, UITableViewDelegate {
 
         let container = UIView()
         let left = UILabel()
-        left.text = "TRAFFIC"
+        left.text = "流量"
         left.font = .preferredFont(forTextStyle: .footnote)
         left.textColor = .secondaryLabel
         left.translatesAutoresizingMaskIntoConstraints = false
@@ -244,12 +244,12 @@ extension MainViewController: UITableViewDataSource, UITableViewDelegate {
         }
     }
 
-    func tableView(_ tableView: UITableView, cellForRowAt index路径: Index路径) -> UITableViewCell {
-        guard let sec = Section(rawValue: index路径.section) else { return UITableViewCell() }
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        guard let sec = Section(rawValue: indexPath.section) else { return UITableViewCell() }
         switch sec {
         case .capture:
-            if index路径.row == 0 {
-                let cell = tableView.dequeueReusableCell(withIdentifier: CaptureToggleCell.reuseIdentifier, for: index路径) as! CaptureToggleCell
+            if indexPath.row == 0 {
+                let cell = tableView.dequeueReusableCell(withIdentifier: CaptureToggleCell.reuseIdentifier, for: indexPath) as! CaptureToggleCell
                 let isActive = store.isEffectivelyConnected || store.tunnel.isConnectedOrConnecting
                 let isBusy = store.isStartingVPN || store.tunnel.isTransitioning
                 let isDisabled = store.tunnel.status == .disconnecting || store.isStartingVPN
@@ -264,7 +264,7 @@ extension MainViewController: UITableViewDataSource, UITableViewDelegate {
                 }
                 return cell
             } else {
-                let cell = tableView.dequeueReusableCell(withIdentifier: ErrorBannerCell.reuseIdentifier, for: index路径) as! ErrorBannerCell
+                let cell = tableView.dequeueReusableCell(withIdentifier: ErrorBannerCell.reuseIdentifier, for: indexPath) as! ErrorBannerCell
                 cell.configure(message: store.tunnel.lastError ?? "")
                 cell.onDismiss = { [weak self] in
                     self?.store.tunnel.clearError()
@@ -273,7 +273,7 @@ extension MainViewController: UITableViewDataSource, UITableViewDelegate {
             }
 
         case .filters:
-            let cell = tableView.dequeueReusableCell(withIdentifier: FilterChipsCell.reuseIdentifier, for: index路径) as! FilterChipsCell
+            let cell = tableView.dequeueReusableCell(withIdentifier: FilterChipsCell.reuseIdentifier, for: indexPath) as! FilterChipsCell
             var counts: [CaptureFilter: Int] = [:]
             for filter in CaptureFilter.allCases {
                 counts[filter] = store.count(for: filter)
@@ -286,7 +286,7 @@ extension MainViewController: UITableViewDataSource, UITableViewDelegate {
 
         case .traffic:
             if store.filteredCaptures.isEmpty {
-                let cell = tableView.dequeueReusableCell(withIdentifier: EmptyStateCell.reuseIdentifier, for: index路径) as! EmptyStateCell
+                let cell = tableView.dequeueReusableCell(withIdentifier: EmptyStateCell.reuseIdentifier, for: indexPath) as! EmptyStateCell
                 if store.isFiltered {
                     cell.configure(
                         title: "无匹配请求",
@@ -314,42 +314,42 @@ extension MainViewController: UITableViewDataSource, UITableViewDelegate {
                 return cell
             }
 
-            let cell = tableView.dequeueReusableCell(withIdentifier: CaptureTableViewCell.reuseIdentifier, for: index路径) as! CaptureTableViewCell
-            let capture = store.filteredCaptures[index路径.row]
+            let cell = tableView.dequeueReusableCell(withIdentifier: CaptureTableViewCell.reuseIdentifier, for: indexPath) as! CaptureTableViewCell
+            let capture = store.filteredCaptures[indexPath.row]
             cell.configure(with: capture, isFavorite: store.isFavorite(capture))
             return cell
         }
     }
 
-    func tableView(_ tableView: UITableView, didSelectRowAt index路径: Index路径) {
-        tableView.deselectRow(at: index路径, animated: true)
-        guard index路径.section == Section.traffic.rawValue,
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        tableView.deselectRow(at: indexPath, animated: true)
+        guard indexPath.section == Section.traffic.rawValue,
               !store.filteredCaptures.isEmpty,
-              store.filteredCaptures.indices.contains(index路径.row)
+              store.filteredCaptures.indices.contains(indexPath.row)
         else { return }
-        let capture = store.filteredCaptures[index路径.row]
+        let capture = store.filteredCaptures[indexPath.row]
         let detail = CaptureDetailViewController(capture: capture, store: store)
         navigationController?.pushViewController(detail, animated: true)
     }
 
     func tableView(
         _ tableView: UITableView,
-        trailingSwipeActionsConfigurationForRowAt index路径: Index路径
+        trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath
     ) -> UISwipeActionsConfiguration? {
-        guard index路径.section == Section.traffic.rawValue,
+        guard indexPath.section == Section.traffic.rawValue,
               !store.filteredCaptures.isEmpty,
-              store.filteredCaptures.indices.contains(index路径.row)
+              store.filteredCaptures.indices.contains(indexPath.row)
         else { return nil }
 
-        let capture = store.filteredCaptures[index路径.row]
+        let capture = store.filteredCaptures[indexPath.row]
         let isFav = store.isFavorite(capture)
-        let action = UIContextualAction(style: .normal, title: isFav ? "Unfavorite" : "收藏") { [weak self] _, _, completion in
+        let action = UIContextualAction(style: .normal, title: isFav ? "取消收藏" : "收藏") { [weak self] _, _, completion in
             guard let self else {
                 completion(false)
                 return
             }
             let added = self.store.toggleFavorite(capture)
-            self.toast.show(added ? "已加入收藏" : "Removed from Favorites")
+            self.toast.show(added ? "已加入收藏" : "已取消收藏")
             completion(true)
         }
         action.image = UIImage(systemName: isFav ? "star.slash" : "star.fill")
@@ -359,16 +359,16 @@ extension MainViewController: UITableViewDataSource, UITableViewDelegate {
 
     func tableView(
         _ tableView: UITableView,
-        contextMenuConfigurationForRowAt index路径: Index路径,
+        contextMenuConfigurationForRowAt indexPath: IndexPath,
         point: CGPoint
     ) -> UIContextMenuConfiguration? {
-        guard index路径.section == Section.traffic.rawValue,
+        guard indexPath.section == Section.traffic.rawValue,
               !store.filteredCaptures.isEmpty,
-              store.filteredCaptures.indices.contains(index路径.row)
+              store.filteredCaptures.indices.contains(indexPath.row)
         else { return nil }
 
-        let capture = store.filteredCaptures[index路径.row]
-        let cell = tableView.cellForRow(at: index路径)
+        let capture = store.filteredCaptures[indexPath.row]
+        let cell = tableView.cellForRow(at: indexPath)
 
         return UIContextMenuConfiguration(identifier: nil, previewProvider: nil) { [weak self] _ in
             guard let self else { return nil }
@@ -378,7 +378,7 @@ extension MainViewController: UITableViewDataSource, UITableViewDelegate {
                 image: UIImage(systemName: isFav ? "star.slash" : "star")
             ) { _ in
                 let added = self.store.toggleFavorite(capture)
-                self.toast.show(added ? "已加入收藏" : "Removed from Favorites")
+                self.toast.show(added ? "已加入收藏" : "已取消收藏")
             }
 
             var copyActions: [UIAction] = [
@@ -428,7 +428,7 @@ private final class CaptureToggleCell: UITableViewCell {
         titleLabel.font = .preferredFont(forTextStyle: .body)
         titleLabel.textColor = .label
 
-        spinner.hidesWhen已停止 = true
+        spinner.hidesWhenStopped = true
         spinner.transform = CGAffineTransform(scaleX: 0.72, y: 0.72)
 
         subtitleLabel.font = .preferredFont(forTextStyle: .footnote)
