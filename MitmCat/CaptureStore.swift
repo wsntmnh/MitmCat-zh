@@ -5,7 +5,7 @@ import UIKit
 
 enum CaptureFilter: String, CaseIterable, Identifiable {
     case all = "全部"
-    case 个错误ors = "错误"
+    case errors = "错误"
     case json = "JSON"
     case https = "HTTPS"
     case get = "GET"
@@ -90,7 +90,7 @@ final class CaptureStore: ObservableObject {
         }
     }
 
-    var 个错误orCount: Int {
+    var errorCount: Int {
         captures.reduce(0) { $0 + ($1.hasError ? 1 : 0) }
     }
 
