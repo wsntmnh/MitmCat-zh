@@ -130,7 +130,7 @@ final class CaptureDetailViewController: UIViewController {
     @objc private func toggleFavorite() {
         let added = store.toggleFavorite(capture)
         refreshFavoriteUI()
-        toast.show(added ? "已加入收藏" : "Removed from Favorites")
+        toast.show(added ? "已加入收藏" : "已取消收藏")
     }
 
     @objc private func shareCapture(_ sender: UIBarButtonItem) {
@@ -251,24 +251,24 @@ final class CaptureDetailViewController: UIViewController {
         metricsRow.spacing = 8
         stack.addArrangedSubview(metricsRow)
 
-        if let 个错误or = capture.error, !error.isEmpty {
-            let 个错误orBox = UIView()
-            个错误orBox.backgroundColor = UIColor.systemRed.withAlphaComponent(0.08)
-            个错误orBox.layer.cornerRadius = 8
-            个错误orBox.layer.cornerCurve = .continuous
+        if let error = capture.error, !error.isEmpty {
+            let errorBox = UIView()
+            errorBox.backgroundColor = UIColor.systemRed.withAlphaComponent(0.08)
+            errorBox.layer.cornerRadius = 8
+            errorBox.layer.cornerCurve = .continuous
 
-            let 个错误Label = UILabel()
-            个错误Label.text = 个错误or
-            个错误Label.font = .monospacedSystemFont(ofSize: 12, weight: .regular)
-            个错误Label.textColor = .systemRed
-            个错误Label.numberOfLines = 0
-            个错误Label.translatesAutoresizingMaskIntoConstraints = false
-            个错误orBox.addSubview(errLabel)
+            let errLabel = UILabel()
+            errLabel.text = error
+            errLabel.font = .monospacedSystemFont(ofSize: 12, weight: .regular)
+            errLabel.textColor = .systemRed
+            errLabel.numberOfLines = 0
+            errLabel.translatesAutoresizingMaskIntoConstraints = false
+            errorBox.addSubview(errLabel)
             NSLayoutConstraint.activate([
-                个错误Label.topAnchor.constraint(equalTo: 个错误orBox.topAnchor, constant: 10),
-                个错误Label.bottomAnchor.constraint(equalTo: 个错误orBox.bottomAnchor, constant: -10),
-                个错误Label.leadingAnchor.constraint(equalTo: 个错误orBox.leadingAnchor, constant: 10),
-                个错误Label.trailingAnchor.constraint(equalTo: 个错误orBox.trailingAnchor, constant: -10),
+                errLabel.topAnchor.constraint(equalTo: errorBox.topAnchor, constant: 10),
+                errLabel.bottomAnchor.constraint(equalTo: errorBox.bottomAnchor, constant: -10),
+                errLabel.leadingAnchor.constraint(equalTo: errorBox.leadingAnchor, constant: 10),
+                errLabel.trailingAnchor.constraint(equalTo: errorBox.trailingAnchor, constant: -10),
             ])
             stack.addArrangedSubview(errorBox)
         }
