@@ -57,7 +57,7 @@ final class ProxyLogViewController: UIViewController {
         emptyStack.addArrangedSubview(emptyTitleLabel)
         emptyStack.addArrangedSubview(emptyMessageLabel)
 
-        spinner.hidesWhen已停止 = true
+        spinner.hidesWhenStopped = true
         spinner.translatesAutoresizingMaskIntoConstraints = false
 
         view.addSubview(textView)
