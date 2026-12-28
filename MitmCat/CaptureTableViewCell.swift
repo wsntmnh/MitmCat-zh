@@ -10,7 +10,7 @@ final class CaptureTableViewCell: UITableViewCell {
     private let pathLabel = UILabel()
     private let metaLabel = UILabel()
     private let contentTypeBadge = BadgeLabel()
-    private let 个错误orLabel = UILabel()
+    private let errorLabel = UILabel()
 
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
@@ -48,12 +48,12 @@ final class CaptureTableViewCell: UITableViewCell {
         bottomRow.alignment = .center
         bottomRow.spacing = 6
 
-        个错误orLabel.font = .monospacedSystemFont(ofSize: 11, weight: .regular)
-        个错误orLabel.textColor = .systemRed
-        个错误orLabel.numberOfLines = 1
-        个错误orLabel.lineBreakMode = .byTruncatingTail
+        errorLabel.font = .monospacedSystemFont(ofSize: 11, weight: .regular)
+        errorLabel.textColor = .systemRed
+        errorLabel.numberOfLines = 1
+        errorLabel.lineBreakMode = .byTruncatingTail
 
-        let rootStack = UIStackView(arrangedSubviews: [topRow, pathLabel, bottomRow, 个错误orLabel])
+        let rootStack = UIStackView(arrangedSubviews: [topRow, pathLabel, bottomRow, errorLabel])
         rootStack.axis = .vertical
         rootStack.spacing = 5
         rootStack.translatesAutoresizingMaskIntoConstraints = false
@@ -120,11 +120,11 @@ final class CaptureTableViewCell: UITableViewCell {
             contentTypeBadge.isHidden = true
         }
 
-        if let 个错误or = capture.error, !error.isEmpty {
-            个错误orLabel.text = 个错误or
-            个错误orLabel.isHidden = false
+        if let error = capture.error, !error.isEmpty {
+            errorLabel.text = error
+            errorLabel.isHidden = false
         } else {
-            个错误orLabel.isHidden = true
+            errorLabel.isHidden = true
         }
     }
 }
